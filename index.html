@@ -51,10 +51,11 @@ body{overflow:hidden;background:linear-gradient(#1c1022,#4a1a30 40%,#8f3345 66%,
 .fr{z-index:3;width:100%;height:100%}
 .fl{inset:0 0 auto;height:56%;z-index:5;transform-origin:top;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.5,0,.2,1),z-index 0s .45s}
 .open .fl{transform:rotateX(180deg);z-index:1}
-.fl i,.fl b{position:absolute;inset:0;backface-visibility:hidden;clip-path:polygon(0 0,100% 0,50% 100%)}
-.fl i{background:linear-gradient(#bb344c,#962034)}
-.fl b{background:linear-gradient(#e8d6bf,#f7eddc);transform:rotateX(180deg)}
-.sl{position:absolute;left:50%;top:100%;width:min(14vw,64px);transform:translate(-50%,-62%);backface-visibility:hidden}
+.fl i,.fl b{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.fl i{clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(#bb344c,#962034)}
+/* Sisi dalam: clip-path dicerminkan karena elemen ini diputar 180° di sumbu X */
+.fl b{clip-path:polygon(0 100%,100% 100%,50% 0);background:linear-gradient(#f7eddc,#e8d6bf);transform:rotateX(180deg)}
+.sl{position:absolute;left:50%;top:100%;width:min(14vw,64px);transform:translate(-50%,-62%);-webkit-backface-visibility:hidden;backface-visibility:hidden}
 
 /* Surat */
 #letter{position:fixed;inset:0;z-index:4;overflow:auto;padding:clamp(12px,4vw,44px) clamp(8px,3vw,28px) 56px;opacity:0;transform:translateY(50px) scale(.96);transition:opacity 1.2s,transform 1.4s cubic-bezier(.2,.7,.2,1);overscroll-behavior:contain;outline:0}
